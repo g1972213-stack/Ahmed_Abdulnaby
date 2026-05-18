@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>THE LEGACY EDITION — Ahmed Abdulnaby Abdullah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-pale: #F5E6B8;
+    --deep-navy: #0A0F1E;
+    --navy: #111827;
+    --charcoal: #1C1C2E;
+    --off-white: #F7F3EC;
+    --cream: #EDE5D4;
+    --warm-white: #FAF6EF;
+    --muted-gold: #8B6914;
+    --text-dark: #1A1108;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0A0A0A;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--off-white);
+    min-height: 100vh;
+  }
+
+  /* ── PAGE WRAPPER ── */
+  .magazine-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--deep-navy);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 1 — MAGAZINE COVER
+  ══════════════════════════════════ */
+  .cover {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0A0F1E 0%, #111827 40%, #0E1628 70%, #070B14 100%);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  /* Gold grain texture overlay */
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.07) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Cinematic vertical light shaft */
+  .cover::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Top gold bar */
+  .cover-top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 44px 14px;
+    border-bottom: 0.5px solid rgba(201,168,76,0.25);
+  }
+
+  .cover-top-bar .mag-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .cover-top-bar .issue-info {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+  }
+
+  /* Gold horizontal rule */
+  .gold-rule {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .gold-rule-thick {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 95%);
+    opacity: 0.6;
+  }
+
+  /* Cover body */
+  .cover-body {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    padding: 30px 0 0;
+    gap: 0;
+  }
+
+  /* Left column */
+  .cover-left {
+    padding: 20px 18px 20px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-right: 0.5px solid rgba(201,168,76,0.15);
+  }
+
+  .cover-kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .cover-left-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(247,243,236,0.75);
+    line-height: 1.7;
+  }
+
+  .cover-left-headline strong {
+    font-weight: 600;
+    font-style: normal;
+    color: var(--gold-light);
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  /* Center column */
+  .cover-center {
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Photo frame */
+  .photo-frame {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(201,168,76,0.3);
+    position: relative;
+    background: linear-gradient(180deg, #1A1F30 0%, #0F1420 100%);
+    margin-bottom: 24px;
+    box-shadow:
+      0 0 0 1px rgba(201,168,76,0.08),
+      0 0 40px rgba(201,168,76,0.06),
+      0 40px 80px rgba(0,0,0,0.6);
+  }
+
+  .photo-frame::before,
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(201,168,76,0.5);
+  }
+  .photo-frame::before {
+    inset: 6px;
+  }
+  .photo-frame::after {
+    inset: 10px;
+    border-color: rgba(201,168,76,0.2);
+  }
+
+  /* Corner ornaments */
+  .photo-frame .corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--gold);
+    border-style: solid;
+    z-index: 2;
+  }
+  .photo-frame .corner.tl { top: 3px; left: 3px; border-width: 1.5px 0 0 1.5px; }
+  .photo-frame .corner.tr { top: 3px; right: 3px; border-width: 1.5px 1.5px 0 0; }
+  .photo-frame .corner.bl { bottom: 3px; left: 3px; border-width: 0 0 1.5px 1.5px; }
+  .photo-frame .corner.br { bottom: 3px; right: 3px; border-width: 0 1.5px 1.5px 0; }
+
+  .photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .photo-placeholder-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-placeholder-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: rgba(201,168,76,0.4);
+  }
+
+  .photo-placeholder-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: rgba(201,168,76,0.4);
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0 20px;
+    line-height: 1.8;
+  }
+
+  .cover-name-block {
+    margin-bottom: 10px;
+  }
+
+  .cover-name-arabic-style {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 6px;
+    color: rgba(201,168,76,0.5);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .cover-name {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--off-white);
+    letter-spacing: 3px;
+    line-height: 1.15;
+    text-shadow: 0 2px 30px rgba(201,168,76,0.2);
+  }
+
+  .cover-name span {
+    display: block;
+    color: var(--gold);
+  }
+
+  .cover-title-role {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: rgba(201,168,76,0.7);
+    text-transform: uppercase;
+    margin: 10px 0 20px;
+  }
+
+  .cover-main-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--off-white);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .cover-main-headline em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .cover-sub-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: rgba(201,168,76,0.6);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .ornament-divider::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .ornament-diamond {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Right column */
+  .cover-right {
+    padding: 20px 44px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-left: 0.5px solid rgba(201,168,76,0.15);
+  }
+
+  /* Bottom cover bar */
+  .cover-bottom {
+    position: relative;
+    z-index: 10;
+    padding: 20px 44px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));
+    border-top: 0.5px solid rgba(201,168,76,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .cover-bottom-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 400;
+    color: rgba(247,243,236,0.6);
+    max-width: 380px;
+    line-height: 1.6;
+    border-left: 1px solid rgba(201,168,76,0.4);
+    padding-left: 14px;
+  }
+
+  .cover-bottom-quote cite {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-style: normal;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .cover-barcode-area {
+    text-align: right;
+    opacity: 0.4;
+  }
+
+  .cover-barcode-area .barcode-lines {
+    display: flex;
+    gap: 1.5px;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+  }
+
+  .cover-barcode-area .barcode-lines span {
+    display: block;
+    width: 1.5px;
+    background: var(--off-white);
+  }
+
+  .cover-barcode-area .barcode-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: rgba(247,243,236,0.6);
+  }
+
+  /* ══════════════════════════════════
+     SECTION 2 — EDITOR'S LETTER
+  ══════════════════════════════════ */
+  .inner-section {
+    background: var(--warm-white);
+    color: var(--text-dark);
+    padding: 70px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .inner-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .section-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: var(--muted-gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .section-number {
+    font-family: 'Cinzel', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    font-style: italic;
+    color: #1A1108;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .section-title strong {
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .inner-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 30px;
+  }
+
+  .inner-divider .line {
+    height: 0.5px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .inner-divider .diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .editors-letter {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.9;
+    color: #2C1F0A;
+    max-width: 680px;
+  }
+
+  .editors-letter p {
+    margin-bottom: 22px;
+    text-indent: 2em;
+  }
+
+  .editors-letter p:first-child {
+    text-indent: 0;
+  }
+
+  .drop-cap {
+    float: left;
+    font-family: 'Cinzel', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 0.8;
+    color: var(--gold);
+    margin-right: 8px;
+    margin-top: 8px;
+    padding-bottom: 4px;
+  }
+
+  .letter-signature {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 0.5px solid rgba(201,168,76,0.3);
+  }
+
+  .letter-signature .sig-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #1A1108;
+  }
+
+  .letter-signature .sig-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--muted-gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 3 — CAREER TIMELINE
+  ══════════════════════════════════ */
+  .timeline-section {
+    background: var(--deep-navy);
+    padding: 70px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .timeline-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 80% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .timeline {
+    position: relative;
+    margin-top: 40px;
+  }
+
+  .timeline-spine {
+    position: absolute;
+    left: 120px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201,168,76,0.5) 10%, rgba(201,168,76,0.5) 90%, transparent);
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0 40px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 116px;
+    top: 18px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gold);
+    background: var(--deep-navy);
+    transform: rotate(45deg);
+    z-index: 2;
+  }
+
+  .timeline-year {
+    text-align: right;
+    padding-right: 0;
+    padding-top: 14px;
+  }
+
+  .timeline-year .year-num {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .timeline-content {
+    padding: 14px 0 14px 20px;
+    border-left: 0;
+  }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--off-white);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(247,243,236,0.55);
+    line-height: 1.7;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 4 — LEADERSHIP QUOTES
+  ══════════════════════════════════ */
+  .quotes-section {
+    background: var(--cream);
+    padding: 70px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .quote-card {
+    background: white;
+    padding: 30px 28px;
+    position: relative;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+  }
+
+  .quote-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .quote-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #0A0F1E 0%, #111827 100%);
+    color: var(--off-white);
+    padding: 40px;
+  }
+
+  .quote-mark {
+    font-family: 'Cinzel', serif;
+    font-size: 60px;
+    line-height: 0.6;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 400;
+    color: #1A1108;
+    line-height: 1.65;
+  }
+
+  .quote-card.featured .quote-text {
+    color: var(--off-white);
+    font-size: 22px;
+  }
+
+  .quote-attribution {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--muted-gold);
+    text-transform: uppercase;
+    margin-top: 14px;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 5 — FAMILY & LEGACY
+  ══════════════════════════════════ */
+  .legacy-section {
+    background: var(--navy);
+    padding: 70px 80px;
+    position: relative;
+    text-align: center;
+  }
+
+  .legacy-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .legacy-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    letter-spacing: 8px;
+    opacity: 0.5;
+    margin-bottom: 30px;
+  }
+
+  .legacy-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(247,243,236,0.85);
+    line-height: 1.85;
+    max-width: 620px;
+    margin: 0 auto 30px;
+  }
+
+  .legacy-text em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .legacy-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    margin-top: 50px;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .legacy-stat {
+    background: var(--navy);
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .legacy-stat .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .legacy-stat .stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 2.5px;
+    color: rgba(247,243,236,0.45);
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 6 — DESIGN DIRECTION
+  ══════════════════════════════════ */
+  .design-section {
+    background: #F0EBE1;
+    color: var(--text-dark);
+    padding: 70px 80px;
+  }
+
+  .design-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .design-card {
+    padding: 0;
+  }
+
+  .design-card-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--muted-gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid rgba(139,105,20,0.25);
+  }
+
+  .design-card-body {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #2C1F0A;
+  }
+
+  /* ══════════════════════════════════
+     SECTION 7 — FINAL MOCKUP COVER PAGE
+  ══════════════════════════════════ */
+  .final-cover {
+    background: linear-gradient(160deg, #08101F 0%, #0E1628 50%, #060B13 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    page-break-before: always;
+  }
+
+  .final-cover-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 50px 60px;
+    min-height: 900px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-left: 0.5px solid rgba(201,168,76,0.1);
+    border-right: 0.5px solid rgba(201,168,76,0.1);
+  }
+
+  .final-cover-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 20%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* ── Utility ── */
+  .mt-2 { margin-top: 8px; }
+  .mt-4 { margin-top: 16px; }
+  .mt-6 { margin-top: 24px; }
+  .mt-8 { margin-top: 32px; }
+  .mb-2 { margin-bottom: 8px; }
+
+  .text-gold { color: var(--gold); }
+  .text-gold-light { color: var(--gold-light); }
+
+  /* ── Print ── */
+  @media print {
+    body { background: white; }
+    .magazine-wrapper { max-width: 100%; }
+  }
+
+  @media (max-width: 700px) {
+    .cover-body { grid-template-columns: 1fr; }
+    .cover-left, .cover-right { display: none; }
+    .inner-section, .timeline-section, .quotes-section, .legacy-section, .design-section { padding: 40px 24px; }
+    .quotes-grid { grid-template-columns: 1fr; }
+    .design-grid { grid-template-columns: 1fr; }
+    .legacy-stats { grid-template-columns: 1fr 1fr; }
+    .timeline-spine { left: 80px; }
+    .timeline-item { grid-template-columns: 80px 1fr; }
+    .final-cover-inner { padding: 30px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="magazine-wrapper">
+
+  <!-- ══════════════════════════════════
+       MAGAZINE COVER
+  ══════════════════════════════════ -->
+  <section class="cover">
+    <div class="cover-top-bar">
+      <span class="mag-name">ARCHITECT &nbsp;·&nbsp; TRIBUTE EDITION</span>
+      <span class="issue-info">Special Issue &nbsp;·&nbsp; Vol. I &nbsp;·&nbsp; 2025</span>
+    </div>
+    <div class="gold-rule-thick"></div>
+
+    <div class="cover-body">
+
+      <!-- LEFT COLUMN -->
+      <div class="cover-left">
+        <div>
+          <div class="cover-kicker" style="margin-bottom:10px;">Inside This Issue</div>
+          <div class="cover-left-headline">
+            <strong>25 Years of Discipline</strong>
+            The quiet determination behind every boardroom decision, every restructuring — and every sacrifice made for family.
+          </div>
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>Egypt &amp; The GCC</strong>
+          From Cairo's counting rooms to Riyadh's executive floors — a journey forged in rigor and shaped by faith.
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>The Elsewedy Years</strong>
+          Eleven years. Two countries. Countless lessons in what it truly means to lead without ego.
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>Two MBAs, Two Laws</strong>
+          On education as a lifelong act of conviction — not credential-chasing, but genuine hunger to know more.
+        </div>
+      </div>
+
+      <!-- CENTER COLUMN -->
+      <div class="cover-center">
+
+        <!-- Photo Frame -->
+       <div class="photo-frame" style="position: relative; width: 300px; height: 400px; overflow: hidden;">
+
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <img 
+    src="ahmed.jpg"
+    alt="Ahmed Abdulnaby Abdullah"
+    style="
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    "
+  >
+
+</div>
+
+        <!-- Name -->
+        <div class="cover-name-arabic-style">A Tribute to</div>
+        <div class="cover-name-block">
+          <div class="cover-name">
+            Ahmed
+            <span>Abdulnaby</span>
+            Abdullah
+          </div>
+        </div>
+        <div class="cover-title-role">Group CFO &nbsp;·&nbsp; HAMA Holding &nbsp;·&nbsp; Egypt &amp; GCC</div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <!-- Main Headline -->
+        <div class="cover-main-headline">
+          The Man Who<br>
+          Built the <em>Numbers</em><br>
+          <em>and the</em> Men.
+        </div>
+        <div class="cover-sub-headline">A Life of Purpose, Principle &amp; Legacy</div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <!-- Bottom center tags -->
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+          <span style="font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:2.5px;color:rgba(201,168,76,0.55);text-transform:uppercase;">Leadership</span>
+          <span style="color:rgba(201,168,76,0.25);font-size:8px;">◆</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:2.5px;color:rgba(201,168,76,0.55);text-transform:uppercase;">Legacy</span>
+          <span style="color:rgba(201,168,76,0.25);font-size:8px;">◆</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:2.5px;color:rgba(201,168,76,0.55);text-transform:uppercase;">Family</span>
+          <span style="color:rgba(201,168,76,0.25);font-size:8px;">◆</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:2.5px;color:rgba(201,168,76,0.55);text-transform:uppercase;">Excellence</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="cover-right">
+        <div>
+          <div class="cover-kicker" style="margin-bottom:10px;">Also Featured</div>
+          <div class="cover-left-headline">
+            <strong>The CFO's Philosophy</strong>
+            Risk is not the enemy. Ignorance is. How Ahmed Abdulnaby turned complexity into clarity, at every turn.
+          </div>
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>Nasser Academy</strong>
+          What the Leadership &amp; National Security Program taught him about accountability that no finance textbook ever could.
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>HAMA Holding</strong>
+          Taking the helm as Group CFO — and why the best chapters are always the ones still being written.
+        </div>
+
+        <div class="ornament-divider"><div class="ornament-diamond"></div></div>
+
+        <div class="cover-left-headline">
+          <strong>A Father's Mark</strong>
+          The legacy that matters most is not measured in balance sheets, but in the values left behind in the people you love.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Cover Bottom Bar -->
+    <div class="cover-bottom">
+      <div class="cover-bottom-quote">
+        "He never just managed capital — he built institutions, mentored people, and moved entire organizations forward through the sheer force of his integrity."
+        <cite>— From the Editor's Letter</cite>
+      </div>
+      <div class="cover-barcode-area">
+        <div class="barcode-lines">
+          <span style="height:32px"></span><span style="height:28px"></span><span style="height:32px"></span><span style="height:24px"></span><span style="height:32px"></span><span style="height:28px"></span><span style="height:32px"></span><span style="height:20px"></span><span style="height:32px"></span><span style="height:28px"></span><span style="height:24px"></span><span style="height:32px"></span>
+        </div>
+        <div class="barcode-text">TRIBUTE ISSUE · I</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       EDITOR'S LETTER
+  ══════════════════════════════════ -->
+  <section class="inner-section">
+    <div class="section-number">01</div>
+    <div class="section-eyebrow">Editor's Letter</div>
+    <div class="section-title">A Son's <strong>Words.</strong></div>
+    <div class="inner-divider"><div class="line"></div><div class="diamond"></div></div>
+
+    <div class="editors-letter">
+      <p>
+        <span class="drop-cap">T</span>here is a kind of man who never asks to be celebrated, and yet the room changes the moment he enters it. Not because he commands it — but because of what he carries. Years of quiet work. Decades of decisions made in the early hours, in rooms the world will never see, for outcomes that others will take credit for. My father is that man.
+      </p>
+      <p>
+        Growing up, I did not always understand the weight of what he carried. I saw the suit. The briefcase. The phone calls that never seemed to end. I saw a man who left before I woke and returned after I slept. What I did not yet see — what I only came to understand much later — was the sacrifice embedded in every one of those hours. He was not just building a career. He was building a life for us.
+      </p>
+      <p>
+        Ahmed Abdulnaby Abdullah entered finance not as a destination, but as a calling. From his earliest days as an external auditor, there was already something different about how he approached the work. He was not hunting for numbers — he was searching for truth within them. That instinct, that commitment to honest accounting in every sense of the word, would define twenty-five years of executive leadership across two countries, multiple industries, and some of the most demanding boardrooms in Egypt and the Gulf.
+      </p>
+      <p>
+        But this magazine is not about the titles. It is not about the companies restructured, the balance sheets corrected, the governance frameworks built from the ground up. Those are real, and they matter — but they are not the story. The story is the man behind them. The discipline that looked like stubbornness until you understood it was conviction. The silences that seemed like distance until you realized they were how he processed the burden of leadership with grace.
+      </p>
+      <p>
+        I have watched him walk into situations that would break most men, and I have watched him walk out the other side with his principles intact. That is not common. In a world that rewards compromise, that celebrates the shortcut and applauds the performance, there is something almost radical about a man who simply refuses to bend on the things that matter.
+      </p>
+      <p>
+        He earned two MBAs — not because he needed more letters after his name, but because he believed that a leader who stops learning has already started declining. He completed a leadership program at the Nasser Military Academy not for prestige, but because he understood that true leadership carries responsibility that goes beyond the corporate. He holds degrees in commerce and in law. He holds diplomas in auditing, finance, and accounting. He holds all of this not as trophies, but as tools — tools in service of something larger than himself.
+      </p>
+      <p>
+        What I want this edition to be is not a tribute in the hollow sense — not a collection of headlines and accolades assembled to impress. I want it to be an honest portrait of a man who gave the best of his years to work that demanded his best, and who gave the rest — the evenings, the weekends, the quiet moments — to a family that was always, in his own way, the reason for all of it.
+      </p>
+      <p>
+        There are fathers who provide. There are fathers who protect. And then there are fathers who, by the way they live their lives, teach you — without a single lecture — what it means to be a person of integrity. My father taught me that your name is the only thing that follows you everywhere. He taught me that excellence is not a standard imposed from outside; it is a standard you hold for yourself, in private, when no one is watching. He taught me that the real measure of a career is not the peak you reached, but the people you brought along the way.
+      </p>
+      <p>
+        This edition of <em>Architect</em> belongs to him. Not as a monument — he would hate that — but as a record. A reminder, for those who know him, of who he truly is. And a window, for those who do not, into the kind of man the world quietly depends on and rarely stops to honor.
+      </p>
+      <p>
+        Dad — this one is for you.
+      </p>
+    </div>
+
+    <div class="letter-signature">
+      <div class="sig-name">Your Son</div>
+      <div class="sig-title">Editor-in-Chief &nbsp;·&nbsp; Architect Tribute Edition &nbsp;·&nbsp; Volume I</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CAREER TIMELINE
+  ══════════════════════════════════ -->
+  <section class="timeline-section">
+    <div class="section-number" style="color:rgba(201,168,76,0.06)">02</div>
+    <div class="section-eyebrow" style="color:rgba(201,168,76,0.6)">Career Timeline</div>
+    <div class="section-title" style="color:var(--off-white)">
+      Twenty-Five Years of <strong style="color:var(--gold)">Building.</strong>
+    </div>
+    <div class="inner-divider">
+      <div class="line" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      <div class="diamond" style="background:var(--gold)"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-spine"></div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">Origin</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">External Auditor</div>
+          <div class="timeline-company">Gouda Accounting Group</div>
+          <div class="timeline-desc">Where it began. Before the boardrooms and the executive titles, there was a young accountant learning what the numbers actually say — not what people want them to say. This early discipline in external auditing shaped a professional philosophy built entirely on integrity and precision.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">Rise</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">Senior Financial Controller</div>
+          <div class="timeline-company">Arabian Waterproofing Industries Co. Ltd. — Saudi Arabia</div>
+          <div class="timeline-desc">The GCC chapter opens. Moving across borders to take on senior financial control in Saudi Arabia, Ahmed Abdulnaby sharpened his understanding of cross-border operations and the particular demands of the Gulf's industrial economy — building the muscles that leadership would later require.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">11 Years</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">Multiple Executive Finance Positions</div>
+          <div class="timeline-company">Elsewedy Electric — Egypt &amp; Saudi Arabia</div>
+          <div class="timeline-desc">The defining decade. Eleven years at one of the region's most significant industrial conglomerates, working across Egypt and Saudi Arabia in roles of increasing seniority and scope. This was not merely a career phase — it was a crucible. It tested character, cultivated strategic thinking, and built the kind of multi-jurisdictional fluency that only comes from navigating real complexity, year after year.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">Sector</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">Chief Financial Officer</div>
+          <div class="timeline-company">Al Sohagy for Food Industries</div>
+          <div class="timeline-desc">Taking the CFO seat for the first time in a new sector demanded adaptability. The food industries landscape brought its own volatility, regulatory complexity, and margin pressures. Navigating it successfully demonstrated a leadership range that went well beyond sector-specific expertise.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">Scale</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">Group Chief Financial Officer</div>
+          <div class="timeline-company">EL Nasr Group</div>
+          <div class="timeline-desc">Group-level responsibility. Overseeing the financial architecture of an entire corporate group — consolidating entities, aligning governance, driving operational transformation — required the full weight of twenty years of accumulated experience. This role was a testament to what patient, principled ambition produces over time.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year"><div class="year-num">Present</div></div>
+        <div class="timeline-content">
+          <div class="timeline-role">Group Chief Financial Officer</div>
+          <div class="timeline-company">HAMA Holding for Financial Investments</div>
+          <div class="timeline-desc">The current chapter — and perhaps the most consequential. At HAMA Holding, Ahmed Abdulnaby brings the full weight of his career to bear on a financial investment group, steering strategy, governance, and risk at the highest level. After twenty-five years, the horizon is not smaller. It is wider.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       LEADERSHIP PHILOSOPHY
+  ══════════════════════════════════ -->
+  <section class="quotes-section">
+    <div class="section-eyebrow">Leadership Philosophy</div>
+    <div class="section-title" style="color:#1A1108;">
+      Words Earned, Not <strong>Borrowed.</strong>
+    </div>
+    <div class="inner-divider">
+      <div class="line"></div><div class="diamond"></div>
+    </div>
+
+    <div class="quotes-grid">
+
+      <div class="quote-card featured">
+        <span class="quote-mark">"</span>
+        <div class="quote-text" style="color:var(--off-white);font-size:22px;">
+          A balance sheet can tell you the condition of a business. Only culture tells you its character. I have spent my career building both — and I have learned that the second one is the one that actually survives.
+        </div>
+        <div class="quote-attribution" style="color:var(--gold-light);">— Ahmed Abdulnaby Abdullah</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <div class="quote-text">
+          Risk management is not about avoiding risk — it is about having the clarity to know which risks are worth taking and the courage to take them deliberately.
+        </div>
+        <div class="quote-attribution">— Ahmed Abdulnaby Abdullah</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <div class="quote-text">
+          I have never trusted a number I could not explain in plain language to someone outside the room. If you cannot do that, you do not understand the number — you are simply carrying it.
+        </div>
+        <div class="quote-attribution">— Ahmed Abdulnaby Abdullah</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <div class="quote-text">
+          The most expensive thing in any organization is not talent — it is the absence of governance. I have seen entire enterprises dissolve not from bad markets, but from unbothered disorder.
+        </div>
+        <div class="quote-attribution">— Ahmed Abdulnaby Abdullah</div>
+      </div>
+
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <div class="quote-text">
+          Education never ends. The moment a leader believes they know enough, they have already fallen behind. I keep studying not to add credentials, but to stay honest about how much I still do not know.
+        </div>
+        <div class="quote-attribution">— Ahmed Abdulnaby Abdullah</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FAMILY & LEGACY
+  ══════════════════════════════════ -->
+  <section class="legacy-section">
+    <div style="position:relative;z-index:2;">
+      <div class="section-eyebrow" style="color:rgba(201,168,76,0.7);text-align:center;margin-bottom:10px;">Family &amp; Legacy</div>
+      <div class="section-title" style="color:var(--off-white);text-align:center;">
+        What <em style="color:var(--gold);">Remains.</em>
+      </div>
+      <div class="inner-divider" style="justify-content:center;">
+        <div class="line" style="background:linear-gradient(90deg,transparent,var(--gold))"></div>
+        <div class="diamond" style="background:var(--gold)"></div>
+        <div class="line" style="background:linear-gradient(90deg,var(--gold),transparent)"></div>
+      </div>
+
+      <p class="legacy-text">
+        Titles are given. Positions are filled. Companies rise and are acquired, merged, restructured, renamed. The industries we build in will outlast us — but they will not carry us. What carries us is something smaller and immeasurably larger at once.
+      </p>
+      <p class="legacy-text">
+        Ahmed Abdulnaby Abdullah built his career with the same precision he brought to every financial model: <em>deliberately, patiently, without shortcuts.</em> But the legacy that will endure long after the last balance sheet is filed is not measured in any of those things. It is measured in the people who watched him work and understood, quietly, what work is supposed to mean.
+      </p>
+      <p class="legacy-text">
+        A son who saw his father choose integrity over convenience, not once as a lesson, but a thousand times as a practice. A family that learned — not from lectures, but from lived example — that your word is your only true currency, that excellence is not performance but habit, that the real test of any success is whether the people closest to you still respect you when no one else is watching.
+      </p>
+      <p class="legacy-text">
+        <em>That</em> is the legacy. That is what remains when the business cards are gone and the titles no longer matter. A man who lived with his values in front of him, and raised the people around him to do the same.
+      </p>
+
+      <div class="legacy-stats">
+        <div class="legacy-stat">
+          <span class="stat-num">25+</span>
+          <span class="stat-label">Years of Executive Leadership</span>
+        </div>
+        <div class="legacy-stat">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Countries — Egypt &amp; Saudi Arabia</span>
+        </div>
+        <div class="legacy-stat">
+          <span class="stat-num">6</span>
+          <span class="stat-label">Major Organizations Led</span>
+        </div>
+        <div class="legacy-stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">The Value of a Father's Example</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       DESIGN DIRECTION
+  ══════════════════════════════════ -->
+  <section class="design-section">
+    <div class="section-eyebrow">Art Direction Notes</div>
+    <div class="section-title" style="color:#1A1108;">
+      The <strong>Visual</strong> Language.
+    </div>
+    <div class="inner-divider"><div class="line"></div><div class="diamond"></div></div>
+
+    <div class="design-grid">
+
+      <div class="design-card">
+        <div class="design-card-label">Typography</div>
+        <div class="design-card-body">
+          <strong>Display:</strong> Cinzel — ancient Roman letterforms that carry gravitas without pretension. Used for names, section numbers, and structural anchors.<br><br>
+          <strong>Editorial:</strong> Cormorant Garamond — a refined serif with deep humanist roots. Used for headlines, body copy, and quotes. The italic weight carries particular emotional weight.<br><br>
+          <strong>Utility:</strong> Montserrat at ultra-low weights — for kickers, captions, and labels. Tracked at 3–6px to create deliberate luxury distance.
+        </div>
+      </div>
+
+      <div class="design-card">
+        <div class="design-card-label">Color Palette</div>
+        <div class="design-card-body">
+          <strong>Deep Navy #0A0F1E</strong> — the dominant background. Not black; the depth of late-night decision-making.<br><br>
+          <strong>Antique Gold #C9A84C</strong> — the accent. Not flashy — the gold of old medals and book spines, not jewelry.<br><br>
+          <strong>Warm Cream #F7F3EC</strong> — interior pages. The color of good paper. Warm, not sterile.<br><br>
+          <strong>Dark Text #1A1108</strong> — body copy on cream. Warm brown-black, never cold digital black.
+        </div>
+      </div>
+
+      <div class="design-card">
+        <div class="design-card-label">Cover Photo Direction</div>
+        <div class="design-card-body">
+          Shoot in studio against a deep charcoal backdrop. Lighting: single Rembrandt light source from upper-left, creating one luminous side and gentle shadow on the other. No smiling — a composed, direct gaze into camera. Professional attire: dark suit, pocket square in muted gold or cream. No logo, no logo. Shot should feel like a Fortune 500 annual report meets a Vanity Fair portrait.
+        </div>
+      </div>
+
+      <div class="design-card">
+        <div class="design-card-label">Paper &amp; Print</div>
+        <div class="design-card-body">
+          Cover: 350gsm silk-coated, spot UV on the name and gold ornament lines, cold-foil stamping on "Architect" magazine masthead. Soft-touch lamination overall — luxurious against the hand.<br><br>
+          Interior: 170gsm uncoated warm-white. The slight texture reads as premium and timeless. Saddle-stitched or perfect-bound depending on final page count.
+        </div>
+      </div>
+
+      <div class="design-card">
+        <div class="design-card-label">Layout Principles</div>
+        <div class="design-card-body">
+          Strong vertical axis on the cover — everything breathes around the central portrait. Column-based interior grids with generous margins (never below 15mm). Section openers use full-bleed dark backgrounds as visual chapter breaks. Pull quotes in large Cormorant italics, center-placed. White space is used as a design element, not a fill problem.
+        </div>
+      </div>
+
+      <div class="design-card">
+        <div class="design-card-label">Framing &amp; Presentation</div>
+        <div class="design-card-body">
+          For framing: print the cover at A2 (420×594mm), trimmed with a 3mm bleed. Mount behind museum-quality anti-reflective glass in a deep walnut or matte black aluminium frame with a 50mm cream mount board border.<br><br>
+          For gifting: perfect-bound full magazine, presented in a navy slipcase with the recipient's name foil-stamped on the spine. A piece that lives on a bookshelf, not a wall.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FINAL COVER MOCKUP TEXT
+  ══════════════════════════════════ -->
+  <section class="final-cover">
+    <div class="final-cover-inner">
+      <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;">
+
+        <!-- Top masthead -->
+        <div style="width:100%;border-bottom:0.5px solid rgba(201,168,76,0.25);padding-bottom:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:5px;color:rgba(201,168,76,0.5);text-transform:uppercase;">The Legacy Edition</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:3px;color:rgba(201,168,76,0.35);text-transform:uppercase;">Vol. I · 2025</span>
+        </div>
+
+        <div style="height:0.5px;width:100%;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4),transparent);margin-bottom:30px;"></div>
+
+        <!-- Magazine name -->
+        <div style="font-family:'Cinzel',serif;font-size:52px;font-weight:900;letter-spacing:14px;color:var(--gold);text-transform:uppercase;line-height:1;margin-bottom:6px;text-shadow:0 0 60px rgba(201,168,76,0.2);">
+          ARCHITECT
+        </div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:8px;font-weight:300;letter-spacing:8px;color:rgba(201,168,76,0.5);text-transform:uppercase;margin-bottom:30px;">
+          Tribute Edition
+        </div>
+
+        <div style="height:1px;width:60%;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-bottom:30px;opacity:0.5;"></div>
+
+        <!-- Subject line -->
+        <div style="font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:400;letter-spacing:5px;color:rgba(201,168,76,0.6);text-transform:uppercase;margin-bottom:10px;">
+          A Tribute to
+        </div>
+
+        <!-- Name -->
+        <div style="font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--off-white);letter-spacing:4px;line-height:1.2;margin-bottom:6px;">
+          AHMED
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:26px;font-weight:400;color:var(--gold);letter-spacing:5px;line-height:1.2;margin-bottom:6px;">
+          ABDULNABY
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:36px;font-weight:700;color:var(--off-white);letter-spacing:4px;line-height:1.2;margin-bottom:16px;">
+          ABDULLAH
+        </div>
+
+        <div style="font-family:'Montserrat',sans-serif;font-size:7.5px;font-weight:400;letter-spacing:4px;color:rgba(201,168,76,0.55);text-transform:uppercase;margin-bottom:30px;">
+          Group CFO &nbsp;·&nbsp; HAMA Holding &nbsp;·&nbsp; Egypt &amp; GCC
+        </div>
+
+        <!-- Ornament -->
+        <div style="display:flex;align-items:center;gap:12px;width:70%;margin-bottom:24px;">
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,transparent,var(--gold));"></div>
+          <div style="width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,var(--gold),transparent);"></div>
+        </div>
+
+        <!-- Main headline -->
+        <div style="font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;font-style:italic;color:var(--off-white);line-height:1.15;margin-bottom:10px;letter-spacing:-0.5px;">
+          The Man Who Built
+          <br>
+          <span style="color:var(--gold-light);">the Numbers</span>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300;font-style:italic;color:var(--off-white);line-height:1.15;margin-bottom:10px;">
+          <em>and the</em> <span style="color:var(--gold-light);">Men.</span>
+        </div>
+
+        <div style="font-family:'Montserrat',sans-serif;font-size:8.5px;font-weight:300;letter-spacing:5px;color:rgba(201,168,76,0.55);text-transform:uppercase;margin-bottom:30px;">
+          A Life of Purpose, Principle &amp; Legacy
+        </div>
+
+        <!-- Ornament 2 -->
+        <div style="display:flex;align-items:center;gap:12px;width:50%;margin-bottom:24px;">
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,transparent,var(--gold));"></div>
+          <div style="width:4px;height:4px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="width:8px;height:8px;border:1px solid var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="width:4px;height:4px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,var(--gold),transparent);"></div>
+        </div>
+
+        <!-- Subheadings -->
+        <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px;text-align:left;">
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Career</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">25 Years of Financial Leadership Across Egypt &amp; the Gulf</div>
+          </div>
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Character</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">The Discipline Behind the Legacy</div>
+          </div>
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Journey</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">From First Audit to Group CFO — An Unbroken Line</div>
+          </div>
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Legacy</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">What a Father Leaves Behind That No Title Can Name</div>
+          </div>
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Wisdom</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">Five Principles That Guided Every Decision</div>
+          </div>
+
+          <div style="padding:14px 16px;border:0.5px solid rgba(201,168,76,0.2);background:rgba(201,168,76,0.03);">
+            <div style="font-family:'Montserrat',sans-serif;font-size:7px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">Vision</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:rgba(247,243,236,0.7);line-height:1.5;">Leading with Integrity in an Age That Rewards the Shortcut</div>
+          </div>
+
+        </div>
+
+        <!-- Ornament 3 -->
+        <div style="display:flex;align-items:center;gap:12px;width:60%;margin-bottom:24px;">
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.4));"></div>
+          <div style="width:5px;height:5px;background:rgba(201,168,76,0.5);transform:rotate(45deg);flex-shrink:0;"></div>
+          <div style="flex:1;height:0.5px;background:linear-gradient(90deg,rgba(201,168,76,0.4),transparent);"></div>
+        </div>
+
+        <!-- Bottom quote -->
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(247,243,236,0.55);max-width:400px;line-height:1.7;border-top:0.5px solid rgba(201,168,76,0.2);padding-top:20px;text-align:center;">
+          "The real measure of a career is not the peak you reached — but the people you brought along the way."
+          <span style="display:block;font-family:'Montserrat',sans-serif;font-size:7.5px;font-style:normal;letter-spacing:3px;color:rgba(201,168,76,0.5);text-transform:uppercase;margin-top:8px;">— Ahmed Abdulnaby Abdullah</span>
+        </div>
+
+        <!-- Footer -->
+        <div style="width:100%;border-top:0.5px solid rgba(201,168,76,0.15);margin-top:30px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:3px;color:rgba(201,168,76,0.3);text-transform:uppercase;">Architect Magazine</span>
+          <span style="font-family:'Montserrat',sans-serif;font-size:7px;letter-spacing:2px;color:rgba(201,168,76,0.2);text-transform:uppercase;">Private Tribute Edition · Not for Sale</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
